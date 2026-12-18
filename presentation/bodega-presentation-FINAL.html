@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bodega NYC — Final Project Presentation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #1a1a2e;
+  --ink-soft: #3a3a5e;
+  --paper: #faf8f5;
+  --paper-warm: #f3efe8;
+  --gray: #7a7a8a;
+  --gray-light: #c8c8d0;
+  --gray-lighter: #e8e8ee;
+
+  --accent: #c0392b;
+  --accent-dark: #8b261e;
+  --accent-soft: #fdf0ef;
+
+  --accent-2: #2c7a7b;
+  --accent-2-dark: #1d5a5b;
+  --accent-2-soft: #edf7f7;
+
+  --accent-3: #d4a843;
+  --accent-3-dark: #a8842e;
+  --accent-3-soft: #fef9ed;
+
+  --ok: #2d8a3e;
+  --warn: #c0392b;
+
+  --max-w: 900px;
+  --gutter: clamp(32px, 5vw, 64px);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 16px rgba(26,26,46,0.06);
+  --shadow-lg: 0 8px 32px rgba(26,26,46,0.1);
+  --transition: 0.25s ease;
+
+  --fs-title: clamp(2rem, 4vw, 2.75rem);
+  --fs-h1: clamp(1.6rem, 3vw, 2.25rem);
+  --fs-h2: clamp(1.25rem, 2.5vw, 1.6rem);
+  --fs-h3: clamp(1rem, 1.8vw, 1.25rem);
+  --fs-body: clamp(1rem, 1.2vw, 1.1rem);
+  --fs-body-sm: clamp(0.875rem, 1vw, 0.95rem);
+  --fs-caption: clamp(0.75rem, 0.9vw, 0.825rem);
+  --fs-micro: clamp(0.65rem, 0.8vw, 0.75rem);
+  --fs-num: clamp(5rem, 10vw, 8rem);
+
+  --lh-tight: 1.1;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.65;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #f0f0f5;
+    --ink-soft: #c8c8d8;
+    --paper: #12121e;
+    --paper-warm: #1a1a2a;
+    --gray: #9a9ab8;
+    --gray-light: #4a4a5a;
+    --gray-lighter: #2a2a3a;
+    --accent: #e86c5a;
+    --accent-dark: #f09080;
+    --accent-soft: #3a1a18;
+    --accent-2: #4fd1d1;
+    --accent-2-dark: #7ef0f0;
+    --accent-2-soft: #103a3a;
+    --accent-3: #f0c85a;
+    --accent-3-dark: #f8e080;
+    --accent-3-soft: #3a2e10;
+    --ok: #5ed670;
+    --warn: #e86c5a;
+    --shadow: 0 2px 16px rgba(0,0,0,0.3);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="light"] {
+  --ink: #1a1a2e;
+  --ink-soft: #3a3a5e;
+  --paper: #faf8f5;
+  --paper-warm: #f3efe8;
+  --gray: #7a7a8a;
+  --gray-light: #c8c8d0;
+  --gray-lighter: #e8e8ee;
+  --accent: #c0392b;
+  --accent-dark: #8b261e;
+  --accent-soft: #fdf0ef;
+  --accent-2: #2c7a7b;
+  --accent-2-dark: #1d5a5b;
+  --accent-2-soft: #edf7f7;
+  --accent-3: #d4a843;
+  --accent-3-dark: #a8842e;
+  --accent-3-soft: #fef9ed;
+  --ok: #2d8a3e;
+  --warn: #c0392b;
+  --shadow: 0 2px 16px rgba(26,26,46,0.06);
+  --shadow-lg: 0 8px 32px rgba(26,26,46,0.1);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; line-height: var(--lh-tight); color: var(--ink); }
+p { line-height: var(--lh-relaxed); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.slide {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--gutter);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+}
+.slide.compact { min-height: auto; padding: clamp(48px, 8vh, 80px) var(--gutter); }
+
+.slide::before {
+  content: attr(data-num);
+  position: absolute;
+  top: var(--gutter);
+  right: var(--gutter);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: var(--fs-num);
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.06;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.title-slide { text-align: center; }
+.title-slide h1 { font-size: var(--fs-title); font-weight: 700; margin-bottom: 16px; letter-spacing: -0.02em; }
+.title-slide .subtitle { font-size: var(--fs-h2); color: var(--gray); font-weight: 400; max-width: 700px; margin: 0 auto 32px; line-height: var(--lh-relaxed); }
+.title-slide .meta { font-size: var(--fs-body-sm); color: var(--gray-light); font-family: 'JetBrains Mono', monospace; }
+
+.divider-slide { text-align: left; }
+.divider-slide .section-label { font-size: var(--fs-micro); font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 12px; font-family: 'Space Grotesk', sans-serif; }
+.divider-slide h1 { font-size: var(--fs-title); font-weight: 700; }
+
+.content-slide { justify-content: flex-start; padding-top: clamp(60px, 10vh, 100px); }
+.content-slide h2 { font-size: var(--fs-h1); margin-bottom: 8px; }
+.content-slide .lead { font-size: var(--fs-body); color: var(--gray); margin-bottom: 32px; max-width: 700px; font-weight: 400; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 56px); align-items: start; }
+@media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--paper-warm);
+  border: 1px solid var(--gray-lighter);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 28px);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-lg); border-color: var(--gray-light); }
+.card.accent-top { position: relative; }
+.card.accent-top::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--card-accent, var(--accent)); border-radius: var(--radius) var(--radius) 0 0; }
+
+.card h3 { font-size: var(--fs-h3); margin-bottom: 10px; }
+.card p { font-size: var(--fs-body-sm); color: var(--gray); line-height: var(--lh-relaxed); }
+
+.stat-row { display: flex; gap: clamp(24px, 4vw, 40px); flex-wrap: wrap; margin-top: 24px; }
+.stat-item { text-align: left; }
+.stat-value { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 700; color: var(--accent); line-height: 1; }
+.stat-label { font-size: var(--fs-caption); color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 6px; font-weight: 500; }
+
+.step { display: flex; gap: 20px; margin-bottom: 24px; position: relative; }
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 56px;
+  bottom: -24px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gray-lighter), var(--accent));
+}
+.step-num {
+  flex-shrink: 0;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--step-color, var(--accent));
+  color: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700;
+  box-shadow: var(--shadow);
+}
+.step-content { flex: 1; padding-top: 4px; }
+.step-content h3 { font-size: var(--fs-h3); margin-bottom: 6px; }
+.step-content p { font-size: var(--fs-body-sm); color: var(--gray); margin-bottom: 10px; }
+.step-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { padding: 4px 12px; border-radius: 100px; font-size: var(--fs-micro); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Space Grotesk', sans-serif; background: var(--paper); border: 1px solid var(--gray-lighter); color: var(--gray); }
+
+.code-block {
+  background: var(--ink);
+  color: #e8e8f0;
+  border-radius: var(--radius);
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--fs-caption);
+  line-height: 1.6;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+.code-block .comment { color: #6a6a7a; }
+.code-block .keyword { color: #f0a060; }
+.code-block .string { color: #8ad08a; }
+.code-block .function { color: #7ac8f0; }
+
+.bullet-list { list-style: none; padding: 0; }
+.bullet-list li { position: relative; padding-left: 24px; margin-bottom: 12px; font-size: var(--fs-body-sm); color: var(--ink-soft); line-height: var(--lh-relaxed); }
+.bullet-list li::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+
+.numbered-list { list-style: none; counter-reset: item; }
+.numbered-list li { position: relative; padding-left: 36px; margin-bottom: 16px; font-size: var(--fs-body-sm); color: var(--ink-soft); line-height: var(--lh-relaxed); }
+.numbered-list li::before { content: counter(item) '.'; counter-increment: item; position: absolute; left: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--accent); font-size: var(--fs-body); }
+
+.callout {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.callout.teal { background: var(--accent-2-soft); border-left-color: var(--accent-2); }
+.callout.gold { background: var(--accent-3-soft); border-left-color: var(--accent-3); }
+.callout strong { font-family: 'Space Grotesk', sans-serif; }
+
+.pres-footer {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--gray-lighter);
+  padding: 12px var(--gutter);
+  display: flex; justify-content: space-between; align-items: center;
+  z-index: 100; font-size: var(--fs-caption); color: var(--gray);
+}
+.pres-footer .nav { display: flex; gap: 24px; }
+.pres-footer .nav a { color: var(--gray); font-weight: 500; }
+.pres-footer .nav a:hover { color: var(--accent); }
+.pres-footer .slide-counter { font-family: 'JetBrains Mono', monospace; }
+
+.theme-toggle {
+  position: fixed; bottom: 80px; right: var(--gutter); z-index: 200;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--gray-lighter); background: var(--paper-warm);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: var(--shadow); transition: transform var(--transition);
+}
+.theme-toggle:hover { transform: scale(1.05); }
+.theme-toggle svg { width: 20px; height: 20px; stroke: var(--ink); }
+.theme-toggle .sun { display: none; }
+:root[data-theme="light"] .theme-toggle .sun { display: block; }
+:root[data-theme="light"] .theme-toggle .moon { display: none; }
+
+.kbd-hint { position: fixed; bottom: 80px; left: var(--gutter); font-size: var(--fs-micro); color: var(--gray-light); font-family: 'JetBrains Mono', monospace; opacity: 0.6; }
+@media (max-width: 640px) { .kbd-hint { display: none; } }
+
+@media print {
+  .pres-footer, .theme-toggle, .slide::before, .kbd-hint { display: none !important; }
+  .slide { min-height: auto; page-break-after: always; padding: 40px; }
+  body { background: white; }
+}
+</style>
+</head>
+<body>
+
+<section class="slide title-slide" data-num="01" id="slide-1">
+<h1>Bodega NYC</h1>
+  <p class="subtitle">Mapping cultural clusters and vulnerability across 10,932 NYC bodegas</p>
+  <div class="meta">4 open datasets • 5,371 bodegas • 6 cultural clusters</div>
+</section>
+
+<section class="slide content-slide" data-num="02" id="slide-2">
+<h2>Why This Project &amp; How it was Built It</h2>
+  <p class="lead">No official list of NYC bodegas exists. This project joins 4 open datasets, matching stores by place and name, to build a database that identifies 5,371 bodegas, finds cultural clusters, and scores pressure transparently.</p>
+  <div class="two-col"><div><h3 style="font-size: var(--fs-h2); margin-bottom: 16px;">What I hoped to learn</h3><ul class="bullet-list"><li>Can we build a credible bodega database from open data alone?</li><li>Where do cultural communities cluster geographically?</li><li>Which stores face real pressure and can we measure it transparently?</li></ul></div><div><h3 style="font-size: var(--fs-h2); margin-bottom: 16px;">The process (5 steps)</h3><div class="step" style="--step-color: var(--accent-2);"><span class="step-num">1</span><div class="step-content"><h3>Load &amp; Clean</h3><p>Fix addresses and dates. 10,932 of 11,159 stores (98%) have a map location.</p></div></div><div class="step" style="--step-color: var(--accent);"><span class="step-num">2</span><div class="step-content"><h3>Match the Files</h3><p>Liquor licenses by name + address + distance: 2,670 stores. OpenStreetMap: 1,125. Inspections: 52.</p></div></div><div class="step" style="--step-color: var(--ok);"><span class="step-num">3</span><div class="step-content"><h3>Culture &amp; Bodega Flag</h3><p>A cultural tag from words in the store name. A 3-tier bodega definition.</p></div></div><div class="step" style="--step-color: var(--accent-3);"><span class="step-num">4</span><div class="step-content"><h3>Cultural Clusters</h3><p>Bodegas with the same cultural tag within 500 m: 6 clusters, 26 stores.</p></div></div><div class="step" style="--step-color: var(--warn);"><span class="step-num">5</span><div class="step-content"><h3>Pressure Score</h3><p>0–4 from license end date, crowded block and chain nearby. Scored for 2,670 stores.</p></div></div></div></div>
+</section>
+
+<section class="slide content-slide" data-num="03" id="slide-3">
+<h2>Four Datasets — Matched by Place and Name</h2>
+  <p class="lead">They share no common ID, so a match needs the right location and a similar name.</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;"><div class="card accent-top" style="--card-accent: var(--accent-2);">
+      <div style="font-size: 2.5rem; font-weight: 700; font-family: 'Space Grotesk'; color: var(--ink); line-height: 1; margin-bottom: 4px;">11,159</div>
+      <div style="font-size: var(--fs-caption); color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">DCWP Food Licenses</div>
+      <p style="font-size: var(--fs-body-sm);">Base list of permitted food stores</p></div><div class="card accent-top" style="--card-accent: var(--accent);">
+      <div style="font-size: 2.5rem; font-weight: 700; font-family: 'Space Grotesk'; color: var(--ink); line-height: 1; margin-bottom: 4px;">11,282</div>
+      <div style="font-size: var(--fs-caption); color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">NYSLA Liquor Licenses</div>
+      <p style="font-size: var(--fs-body-sm);">End date = license pressure</p></div><div class="card accent-top" style="--card-accent: var(--ok);">
+      <div style="font-size: 2.5rem; font-weight: 700; font-family: 'Space Grotesk'; color: var(--ink); line-height: 1; margin-bottom: 4px;">2,708</div>
+      <div style="font-size: var(--fs-caption); color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">OSM Convenience Stores</div>
+      <p style="font-size: var(--fs-body-sm);"> 72% of matched stores are bodegas</p></div><div class="card accent-top" style="--card-accent: var(--accent-3);">
+      <div style="font-size: 2.5rem; font-weight: 700; font-family: 'Space Grotesk'; color: var(--ink); line-height: 1; margin-bottom: 4px;">200,000</div>
+      <div style="font-size: var(--fs-caption); color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">NYC Food Inspections</div>
+      <p style="font-size: var(--fs-body-sm);">Only 52 true matches — inspections target restaurants</p></div></div>
+  <div class="callout teal" style="margin-top: 20px;"><strong>Why name AND place?</strong> Distance alone picks the wrong neighbor. 7,118 stores had an inspected place within 50 m, but almost none had a similar name — it was usually the restaurant next door. So a match must agree on both.</div>
+</section>
+
+<section class="slide content-slide" data-num="04" id="slide-4">
+<h2>What Went Wrong — And What was fixed</h2>
+  <p class="lead"></p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;"><div class="card accent-top" style="--card-accent: var(--warn);"><h3>Inspections: 8,781 → 52</h3><p>Matching by distance picked the restaurant next door. Adding a name check left 52 real matches. <strong>Lesson:</strong> NYC inspections cover restaurants; bodegas fall under NYS Agriculture &amp; Markets — different dataset.</p></div><div class="card accent-top" style="--card-accent: var(--accent-3);"><h3>Liquor Matches: 65.9% → 24.4%</h3><p>Distance alone could attach a neighbor's license. Now name, address and distance must agree: 2,670 stores matched, and 547 unclear ones were left out.</p></div><div class="card accent-top" style="--card-accent: var(--ok);"><h3>OSM Names: 0 → 2,606</h3><p>Every OSM name was blank because of a reading mistake. After the fix, OSM became our cross-check: 1,125 stores confirmed.</p></div><div class="card accent-top" style="--card-accent: var(--accent);"><h3>Prediction Model: 100% → Dropped</h3><p>The "perfect" model used a circular rule. With no closure data, nothing can be validated. The score is a pressure indicator, not a forecast.</p></div><div class="card accent-top" style="--card-accent: var(--accent-2);"><h3>Culture Tags: 4,862 → 23 Chinese</h3><p>"Market" and "deli" tagged half the stores as Chinese. Only specific cultural words are used now. 616 stores tagged (5.5%). <strong>Tags = names, not ethnicity.</strong></p></div><div class="card accent-top" style="--card-accent: var(--accent-3);"><h3>Clusters: 57 → 6</h3><p>Clusters now use bodegas only, so there are fewer, but each one is real.</p></div></div>
+</section>
+
+<section class="slide content-slide" data-num="05" id="slide-5">
+<h2>Defining "Bodega" — A Three-Tier Flag</h2>
+  <p class="lead">No official definition exists. We built one from observable characteristics — transparent and easy to check.</p>
+  <div class="two-col"><div><h3 style="font-size: var(--fs-h2); margin-bottom: 16px;">The logic</h3><ul class="numbered-list"><li><strong>Independent</strong> — the owner name appears only once (90.4% of stores)</li><li><strong>Name signal</strong> — deli, grocery, bodega, mini-mart, market, mercado or tienda</li><li><strong>Small</strong> — 5,000 sq ft or less (or size unknown)</li><li><strong>Not</strong> a pharmacy, dollar store, gas station, liquor shop or meat/fish shop</li></ul></div><div><h3 style="font-size: var(--fs-h2); margin-bottom: 16px;">Three confidence tiers</h3><div class="card accent-top" style="--card-accent: var(--warn); margin-bottom: 12px;"><h3 style="font-size: var(--fs-h3);">High — 1,686 stores</h3><p style="font-size: var(--fs-body-sm);">Name + size + (grocery liquor license OR OSM)</p></div><div class="card accent-top" style="--card-accent: var(--accent-3); margin-bottom: 12px;"><h3 style="font-size: var(--fs-h3);">Medium — 3,685 stores</h3><p style="font-size: var(--fs-body-sm);">Name + size only</p></div><div class="card accent-top" style="--card-accent: var(--gray-light);"><h3 style="font-size: var(--fs-h3);">Low — 577 stores</h3><p style="font-size: var(--fs-body-sm);">Only a grocery license, no bodega-style name (not counted)</p></div></div></div>
+  <div class="callout " style="margin-top: 20px;"><strong>Result:</strong> 5,371 bodegas flagged (High + Medium) = 49.1% of all food stores. <strong>Check:</strong> of the 1,125 stores found in OSM, 72.4% are flagged as bodegas. The misses are mostly 7-Eleven, newsstands and smoke shops.</div>
+</section>
+
+<section class="slide content-slide" data-num="06" id="slide-6">
+<h2>Cultural Clusters in NYC</h2>
+  <p class="lead">Bodegas with the same cultural tag within 500 m of each other (at least 3) form a cluster. We found 6 clusters with 26 stores. </p>
+  <div class="two-col"><div><h3 style="font-size: var(--fs-h2); margin-bottom: 16px;">The 6 clusters</h3><table style="width: 100%; border-collapse: collapse; font-size: var(--fs-body-sm);"><thead><tr style="border-bottom: 2px solid var(--gray-lighter); text-align: left;"><th style="padding: 8px 14px 8px 0; color: var(--gray);">Cluster</th><th style="padding: 8px 14px 8px 0; color: var(--gray);">Borough</th><th style="padding: 8px 14px 8px 0; color: var(--gray);">Stores</th><th style="padding: 8px 14px 8px 0; color: var(--gray);">With license data</th></tr></thead><tbody><tr style="border-bottom: 1px solid var(--gray-lighter);"><td style="padding: 8px 14px 8px 0; font-family: 'JetBrains Mono';">south_asian_0</td><td style="padding: 8px 14px 8px 0;">Queens</td><td style="padding: 8px 14px 8px 0;">7</td><td style="padding: 8px 14px 8px 0;">2</td></tr><tr style="border-bottom: 1px solid var(--gray-lighter);"><td style="padding: 8px 14px 8px 0; font-family: 'JetBrains Mono';">latino_2</td><td style="padding: 8px 14px 8px 0;">Bronx</td><td style="padding: 8px 14px 8px 0;">6</td><td style="padding: 8px 14px 8px 0;">0</td></tr><tr style="border-bottom: 1px solid var(--gray-lighter);"><td style="padding: 8px 14px 8px 0; font-family: 'JetBrains Mono';">african_0</td><td style="padding: 8px 14px 8px 0;">Bronx</td><td style="padding: 8px 14px 8px 0;">4</td><td style="padding: 8px 14px 8px 0;">0</td></tr><tr style="border-bottom: 1px solid var(--gray-lighter);"><td style="padding: 8px 14px 8px 0; font-family: 'JetBrains Mono';">latino_0</td><td style="padding: 8px 14px 8px 0;">Manhattan</td><td style="padding: 8px 14px 8px 0;">3</td><td style="padding: 8px 14px 8px 0;">1</td></tr><tr style="border-bottom: 1px solid var(--gray-lighter);"><td style="padding: 8px 14px 8px 0; font-family: 'JetBrains Mono';">latino_1</td><td style="padding: 8px 14px 8px 0;">Queens</td><td style="padding: 8px 14px 8px 0;">3</td><td style="padding: 8px 14px 8px 0;">1</td></tr><tr><td style="padding: 8px 14px 8px 0; font-family: 'JetBrains Mono';">arabic_middle_eastern_0</td><td style="padding: 8px 14px 8px 0;">Brooklyn</td><td style="padding: 8px 14px 8px 0;">3</td><td style="padding: 8px 14px 8px 0;">0</td></tr></tbody></table><div class="callout gold" style="margin-top: 16px;"><strong>Why so few?</strong> Most bodegas have no cultural word in their name, and most clusters have little or no liquor license data.</div></div><div><h3 style="font-size: var(--fs-h2); margin-bottom: 16px;">Culture tag breakdown</h3><ul class="bullet-list"><li><strong>Arabic/Middle Eastern:</strong> 133 (halal, shawarma, falafel, yemen…)</li><li><strong>Japanese:</strong> 120 (sushi, ramen, izakaya…)</li><li><strong>Latino:</strong> 111 (tienda, mercado, carnicería, boricua, cibao…)</li><li><strong>South Asian:</strong> 69 (kirana, bazaar, masala, punjab…)</li><li><strong>African:</strong> 59 (ghana, nigerian, ethiopian…)</li><li><strong>Jewish/Kosher:</strong> 49 (kosher, glatt, appetizing…)</li><li><strong>Caribbean:</strong> 41 (roti, patty, jerk, west indian…)</li><li><strong>Chinese/Korean/Eastern European/Italian/Greek:</strong> 2–23 each</li></ul><div class="callout teal" style="margin-top: 16px;"><strong></strong> Tags come from store <em>names</em>, not owner ethnicity.</div></div></div>
+</section>
+
+<section class="slide content-slide" data-num="07" id="slide-7">
+<h2>Outcomes: The Database &amp; Pressure Score</h2>
+  <p class="lead">10,932 stores × 32 columns. A 0–4 score with three signals, scored only where the liquor license is verified (2,670 stores).</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;">
+    <div><h3 style="font-size: var(--fs-h2); margin-bottom: 16px;">Final database</h3>
+      <div class="stat-row" style="margin-top: 0;">
+        <div class="stat-item"><div class="stat-value">10,932</div><div class="stat-label">Stores</div></div>
+        <div class="stat-item"><div class="stat-value">32</div><div class="stat-label">Columns</div></div>
+        <div class="stat-item"><div class="stat-value">5,371</div><div class="stat-label">Bodegas</div></div>
+        <div class="stat-item"><div class="stat-value">2,670</div><div class="stat-label">Scored</div></div>
+      </div>
+      <ul class="bullet-list" style="margin-top: 20px;">
+        <li><strong>Identity &amp; Type:</strong> name, address, borough, location, independence, bodega tier</li>
+        <li><strong>Culture &amp; Clusters:</strong> cultural tag, cluster ID, cluster size, share of high-risk licenses</li>
+        <li><strong>License &amp; Checks:</strong> match status, license type, risk level, found in OSM</li>
+        <li><strong>Market Pressure &amp; Score:</strong> stores and bodegas within 250 m, chain within 300 m, score 0–4, level</li>
+      </ul>
+      <div class="callout gold" style="margin-top: 16px;"><strong>Empty cells are on purpose:</strong> 8,262 stores (75.6%) have no verified license, so they have no score. Unknown is not safe.</div>
+    </div>
+    <div><h3 style="font-size: var(--fs-h2); margin-bottom: 16px;">Pressure score formula</h3><div class="card accent-top" style="--card-accent: var(--warn); margin-bottom: 10px;"><h3 style="font-size: var(--fs-h3);">+2 — License Ending</h3><p style="font-size: var(--fs-body-sm);">Ended or ends within 90 days. 247 stores (40 expired + 207 ending).</p></div><div class="card accent-top" style="--card-accent: var(--accent-3); margin-bottom: 10px;"><h3 style="font-size: var(--fs-h3);">+1 — License Near-term</h3><p style="font-size: var(--fs-body-sm);">Ends in 91–180 days. 150 stores.</p></div><div class="card accent-top" style="--card-accent: var(--accent); margin-bottom: 10px;"><h3 style="font-size: var(--fs-h3);">+1 — Dense Competition</h3><p style="font-size: var(--fs-body-sm);">12+ other food stores within 250 m (busiest quarter).</p></div><div class="card accent-top" style="--card-accent: var(--accent-2);"><h3 style="font-size: var(--fs-h3);">+1 — Chain Nearby</h3><p style="font-size: var(--fs-body-sm);">A large chain (6+ stores) within 300 m.</p></div><div class="callout " style="margin-top: 16px;">
+</section>
+
+
+
+<section class="slide content-slide" data-num="08" id="slide-9">
+<h2>Storytelling &amp; Methodology — What the Database Argues</h2>
+  <p class="lead">Every choice encodes an argument. These are the boundaries of what we can claim.</p>
+  <div class="two-col"><div><h3 style="font-size: var(--fs-h2); margin-bottom: 16px;">What the database argues</h3><ul class="bullet-list"><li><strong>Bodegas are identifiable</strong> — 5,371 flagged, well enough to study at scale</li><li><strong>Culture is visible in signage</strong> — but only 201 bodegas carry a cultural word, forming 6 small clusters</li><li><strong>Pressure is measurable</strong> — license end date + crowding + chains = a transparent score (2,670 stores)</li><li><strong></li></ul></div><div><h3 style="font-size: var(--fs-h2); margin-bottom: 16px;">Honest limitations (fields as choices)</h3><ul class="bullet-list"><li><strong>No closure data</strong> — the score is pressure, not probability. It can't be validated.</li><li><strong>Culture from names only (5.5%)</strong> — tags are branding words, not ethnicity. Census validation needed.</li><li><strong>76% have no verified license</strong> — 8,262 stores are unscored. "No data" ≠ "safe."</li><li><strong>Only 52 inspection matches</strong> — the city inspects restaurants; bodegas fall under NYS Ag &amp; Markets (no open data).</li><li><strong></li></ul></div></div>
+  <div class="callout gold" style="margin-top: 20px;"><strong>Rhetorical value:</strong> The database makes bodegas <em>countable</em> — and therefore <em>defensible</em> in policy conversations. "There are 5,371" is a different statement than "bodegas are disappearing."</div>
+</section>
+
+<section class="slide content-slide" data-num="9" id="slide-10">
+<h2>Horizons — Where This Goes With More Time</h2>
+  <p class="lead"></p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;"><div class="card accent-top" style="--card-accent: var(--accent);"><h3>01 — Real closure data</h3><p>Get an older license snapshot (for example 2022). Stores in the old file but not in 2026 = closed. Train a validated model on real outcomes.</p></div><div class="card accent-top" style="--card-accent: var(--accent-2);"><h3>02 — Census validation</h3><p>Join clusters to Census tracts (ancestry, language). Test whether name tags match who lives nearby.</p></div><div class="card accent-top" style="--card-accent: var(--accent-3);"><h3>03 — NYS Ag &amp; Markets inspections</h3><p>The actual bodega inspection system. It would fill the inspection gap with violation-level signals.</p></div>
+</section>
+
+<section class="slide title-slide" data-num="10" id="slide-11">
+<h1>Thank You</h1>
+  <p class="subtitle">Bodega NYC — Final Project</p>
+ 
+  <div style="margin-top: 16px; font-size: var(--fs-caption); color: var(--gray-light); font-family: 'JetBrains Mono', monospace;">Interactive visualization: http://127.0.0.1:5500/Bodega_Block_FINAL.html</div>
+</section>
+
+<!-- Footer navigation -->
+<footer class="pres-footer">
+  <div class="nav">
+    <a href="#slide-1">Title</a>
+    <a href="#slide-2">Why + Process</a>
+    <a href="#slide-3">Data &amp; Matching</a>
+    <a href="#slide-4">Failures</a>
+    <a href="#slide-6">Clusters</a>
+    <a href="#slide-7">Outcomes</a>
+    <a href="#slide-9">Methodology</a>
+    <a href="#slide-10">Horizons</a>
+  </div>
+  <div class="slide-counter"><span id="current-slide">1</span> / 11</div>
+</footer>
+
+<!-- Theme toggle -->
+<button class="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light">
+  <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+</button>
+
+<!-- Keyboard hint -->
+<div class="kbd-hint">← → or Space to navigate • D for dark mode</div>
+
+<script>
+(function() {
+  'use strict';
+
+  const themeToggle = document.querySelector('.theme-toggle');
+  const html = document.documentElement;
+  const stored = localStorage.getItem('theme');
+  function apply(t) { html.setAttribute('data-theme', t); localStorage.setItem('theme', t); }
+  function init() { if (stored) apply(stored); else if (window.matchMedia('(prefers-color-scheme: dark)').matches) apply('dark'); else apply('light'); }
+  themeToggle.addEventListener('click', () => apply(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+  init();
+
+  const slides = Array.from(document.querySelectorAll('.slide[id^="slide-"]'));
+  const counter = document.getElementById('current-slide');
+  let current = 0;
+
+  function show(n) {
+    current = Math.max(0, Math.min(n, slides.length - 1));
+    slides.forEach((s, i) => { s.style.display = i === current ? 'flex' : 'none'; });
+    counter.textContent = current + 1;
+    window.location.hash = slides[current].id;
+  }
+
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (e.key === 'd' || e.key === 'D') { themeToggle.click(); }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const id = window.location.hash.slice(1);
+    const idx = slides.findIndex(s => s.id === id);
+    if (idx >= 0) show(idx);
+  });
+
+  let touchX = 0;
+  document.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) { dx > 0 ? prev() : next(); }
+  }, { passive: true });
+
+  const hashIdx = slides.findIndex(s => s.id === window.location.hash.slice(1));
+  show(hashIdx >= 0 ? hashIdx : 0);
+})();
+</script>
+</body>
+</html>
