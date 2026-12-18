@@ -1,10 +1,6 @@
 # Bodega Block
 ### Mapping Cultural Signals and Business Pressure Among New York City's Bodegas
 
-**Author:** Trisha S. Mohite  
-**Program:** MS Data Visualization, Parsons School of Design  
-**Date:** December 2026
-
 ---
 
 ## Project Overview
